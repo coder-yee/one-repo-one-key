@@ -86,6 +86,9 @@ With the default directory, skip separate `init` and `key` commands. Copy the SS
 orok clone git@github.com:owner/repo.git
 # Shorthand alternative (choose one):
 # orok clone owner/repo
+# Equivalent Git-style syntax (v0.1.3+):
+# orok git clone git@github.com:owner/repo.git
+# orok git clone owner/repo
 ```
 
 On first use, the default key directory `~/.ssh/one-repo-one-key/github.com/` is created and saved automatically; existing directory settings are respected. If a key is missing, enter Y to create it, add the displayed public key to the GitHub repository's **Settings → Deploy keys**, then return to the terminal and enter Y to continue cloning. Enable write access if you need to push. After cloning, press Enter or Y to save the repository-local key configuration.

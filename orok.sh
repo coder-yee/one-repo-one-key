@@ -44,6 +44,7 @@ usage() {
   say '  -h, --help  Show help information\n' '  -h, --help  显示帮助信息\n'
   say '\nCommand Usage:\n' '\n命令用法：\n'
   say '  %s clone <repository>\n' '  %s clone <仓库>\n' "$command_name"
+  say '  %s git clone <repository>\n' '  %s git clone <仓库>\n' "$command_name"
   say '  %s key <repository>\n' '  %s key <仓库>\n' "$command_name"
   say '  %s init <key-directory>\n' '  %s init <密钥目录>\n' "$command_name"
   say '\nArguments:\n' '\n参数：\n'
@@ -200,6 +201,10 @@ main() {
   [[ $# -ge 1 ]] || { usage; exit 1; }
   local command="$1"
   shift
+  if [[ "$command" == git && "${1:-}" == clone ]]; then
+    command=clone
+    shift
+  fi
   case "$command" in
     init) init_key_dir "$@" ;;
     key) create_key "$@" ;;

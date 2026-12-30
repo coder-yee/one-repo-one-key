@@ -86,6 +86,9 @@ Bash 登录终端还需确保 `~/.bash_profile` 会加载 `~/.bashrc`。这里�
 orok clone git@github.com:owner/repo.git
 # 简写方式（二选一）：
 # orok clone owner/repo
+# 也可以使用等效的 Git 写法（v0.1.3 起）：
+# orok git clone git@github.com:owner/repo.git
+# orok git clone owner/repo
 ```
 
 首次使用会自动创建默认密钥目录 `~/.ssh/one-repo-one-key/github.com/` 并保存配置；已有目录配置继续生效。如果密钥不存在，输入 Y 创建，将显示的公钥添加到 GitHub 仓库的 **Settings → Deploy keys**，再返回终端输入 Y 继续克隆。需要推送时开启 Deploy Key 的写权限。克隆完成后按回车或 Y，保存该仓库的本地密钥配置。
